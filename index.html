@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数智赋能·育见未来 | 磁场中的动态圆模型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-photo" aria-hidden="true"></header>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">AI</span>
+        <div>
+          <strong>数智实验</strong>
+          <span>Physics Lab</span>
+        </div>
+      </div>
+      <button class="nav active" data-section="intro">学习工作台</button>
+      <button class="nav" data-section="models">模型判别</button>
+      <button class="nav" data-section="simulator">可调仿真</button>
+      <button class="nav" data-section="exam">题型突破</button>
+      <button class="nav" data-section="ai">智能诊断</button>
+      <button class="nav" data-section="evaluation">教学评价</button>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">所在位置：数智化辅助学习 / 带电粒子在有界磁场中的动态圆模型</div>
+
+      <section id="intro" class="panel active">
+        <h1>磁场动态圆模型学生学习单</h1>
+        <p class="lead">按顺序完成任务：先判模型，再调动画，最后做题自查。拖动仿真图中的蓝色入射点，可以改变粒子进入磁场的位置。</p>
+        <div class="formula-strip">
+          <span>半径：<b>r = mv / |q|B</b></span>
+          <span>周期：<b>T = 2πm / |q|B</b></span>
+          <span>方向：由 <b>qv × B</b> 判定</span>
+        </div>
+        <div class="student-start">
+          <div>
+            <h2>学生学习任务单</h2>
+            <p>建议用 25 分钟完成。按顺序打卡，最后生成学习记录，可直接交给老师。</p>
+          </div>
+          <div class="progress-pill"><span id="taskProgress">0/5</span> 已完成</div>
+        </div>
+        <div class="route-grid">
+          <article>
+            <strong>1. 先会判模型</strong>
+            <p>进入“模型判别”，用关键词判断该用哪一种动态圆。</p>
+            <button type="button" data-go="models">开始判别</button>
+          </article>
+          <article>
+            <strong>2. 再调动画验证</strong>
+            <p>进入“可调仿真”，改变 B、v、入射角、束宽和边界，观察轨迹变化。</p>
+            <button type="button" data-go="simulator">打开仿真</button>
+          </article>
+          <article>
+            <strong>3. 最后做题自查</strong>
+            <p>进入“题型突破”和“智能诊断”，完成自测并生成学习记录。</p>
+            <button type="button" data-go="exam">进入题型</button>
+          </article>
+        </div>
+        <div class="task-card">
+          <h3>今天要完成的 5 件事</h3>
+          <label><input class="task-check" type="checkbox" value="能说出 r = mv/|q|B 中每个量的意义"> 我能说出 r = mv/|q|B 中每个量的意义。</label>
+          <label><input class="task-check" type="checkbox" value="能判断正负电荷在磁场中的偏转方向"> 我能判断正负电荷在磁场中的偏转方向。</label>
+          <label><input class="task-check" type="checkbox" value="能区分放缩圆、旋转圆、平移圆"> 我能区分放缩圆、旋转圆、平移圆。</label>
+          <label><input class="task-check" type="checkbox" value="能用动画解释一个临界边界问题"> 我能用动画解释一个临界边界问题。</label>
+          <label><input class="task-check" type="checkbox" value="完成自测并写出一个易错点"> 我完成了自测，并写出了一个易错点。</label>
+        </div>
+      </section>
+
+      <section id="models" class="panel">
+        <h2>动态圆模型判别器</h2>
+        <div class="judge-panel">
+          <div>
+            <h3>题目关键词</h3>
+            <p id="judgeText">同一入射点、方向不变、速度范围变化</p>
+          </div>
+          <div class="judge-actions">
+            <button id="showJudgeAnswer">显示答案</button>
+            <button id="judgeBtn">换一个情境</button>
+          </div>
+          <strong id="judgeAnswer" class="hidden">推荐模型：放缩圆</strong>
+        </div>
+        <div class="model-cards">
+          <article>
+            <h3>放缩圆</h3>
+            <p>同点、同向、不同速。半径随 v 或 B 改变，圆心在同一条垂线上移动，常用于速度范围、最大最小半径。</p>
+          </article>
+          <article>
+            <h3>旋转圆</h3>
+            <p>同点、同速、不同向。半径不变，圆心绕入射点转动，常用于粒子源角度范围、打板区域。</p>
+          </article>
+          <article>
+            <h3>平移圆</h3>
+            <p>同速、同向、不同点。圆形不变整体平移，常用于平行粒子束、入口宽度、打屏范围。</p>
+          </article>
+          <article>
+            <h3>磁聚焦</h3>
+            <p>同种粒子同速平行入射圆形磁场，若轨迹半径等于磁场圆半径，可在特定边界点会聚。</p>
+          </article>
+          <article>
+            <h3>磁发散</h3>
+            <p>当 r 与磁场圆 R 不匹配时，出射方向分散，屏幕上形成展宽区域，用于理解准直与筛选。</p>
+          </article>
+          <article>
+            <h3>最小磁场面积</h3>
+            <p>只保留所有可能轨迹扫过的公共必要区域，用包络线思想找到最省磁场面积。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="simulator" class="panel">
+        <h2>在线演示</h2>
+        <div class="lab">
+          <div class="stage">
+            <canvas id="canvas" width="980" height="620"></canvas>
+            <div class="readout" id="readout"></div>
+          </div>
+          <form class="controls">
+            <label>演示模型
+              <select id="mode">
+                <option value="single">单粒子偏转</option>
+                <option value="scale">放缩圆</option>
+                <option value="rotate">旋转圆</option>
+                <option value="translate">平移圆</option>
+              </select>
+            </label>
+            <label>磁场边界
+              <select id="boundary">
+                <option value="rect">矩形边界</option>
+                <option value="circle">圆形边界</option>
+                <option value="triangle">三角边界</option>
+              </select>
+            </label>
+            <label>粒子种类
+              <select id="particle">
+                <option value="proton">质子 p+</option>
+                <option value="electron">电子 e-</option>
+              </select>
+            </label>
+            <label>磁感应强度 B / T
+              <input id="B" type="range" min="0.05" max="2.5" value="0.8" step="0.01">
+              <output id="Bv">0.80</output>
+            </label>
+            <label>速度 v / 10⁶ m·s⁻¹
+              <input id="speed" type="range" min="0.2" max="6" value="2.0" step="0.05">
+              <output id="speedv">2.00</output>
+            </label>
+            <label>入射角 / °
+              <input id="angle" type="range" min="-70" max="70" value="0" step="1">
+              <output id="anglev">0</output>
+            </label>
+            <label>动画进度 / %
+              <input id="progress" type="range" min="0" max="100" value="0" step="1">
+              <output id="progressv">自动</output>
+            </label>
+            <label>磁场尺度 R / px
+              <input id="fieldR" type="range" min="90" max="230" value="150" step="5">
+              <output id="fieldRv">150</output>
+            </label>
+            <label>质量 m / 10⁻²⁷ kg
+              <input id="mass" type="number" value="1.673" min="0.001" step="0.001">
+            </label>
+            <label>电荷 q / e
+              <input id="charge" type="number" value="1" step="0.1">
+            </label>
+            <div class="control-row">
+              <button type="button" id="play">暂停</button>
+              <button type="button" id="reset">重置</button>
+            </div>
+            <div class="hint-card" id="stepHint">拖动动画进度，可停在入射、找圆心、画圆弧、判出射四个关键步骤。</div>
+            <div class="formula-card" id="formulaCard">当前公式：r = mv / |q|B</div>
+          </form>
+        </div>
+        <div class="method-board">
+          <div><b>当前步骤</b><span id="currentStep">观察入射方向，判断洛伦兹力方向。</span></div>
+          <div><b>解题清单</b><span id="methodChecklist">1 判方向　2 定圆心　3 算半径　4 找边界　5 算时间/落点</span></div>
+        </div>
+      </section>
+
+      <section id="exam" class="panel">
+        <h2>山东高考题型突破</h2>
+        <div class="exam-pager">
+          <button type="button" id="prevExam">上一题</button>
+          <strong id="examCounter">第 1 / 12 题</strong>
+          <button type="button" id="nextExam">下一题</button>
+        </div>
+        <div class="exam-copy" id="examCopy"></div>
+        <div class="original-image-card">
+          <h3>原题题目</h3>
+          <img id="originalExamImage" alt="原题题目图">
+        </div>
+        <div class="exam-sim">
+          <div class="exam-sim-head">
+            <div>
+              <h3>本题配套图示与动画仿真</h3>
+              <p id="examSimHint">拖动进度条，观察本题中的圆心、半径、边界和临界过程。</p>
+            </div>
+            <button type="button" id="examPlay">暂停动画</button>
+          </div>
+          <canvas id="examCanvas" width="1040" height="420"></canvas>
+          <div class="exam-option-controls" id="examOptionControls">
+            <button type="button" class="option-btn active" data-option="A">演示 A</button>
+            <button type="button" class="option-btn" data-option="B">演示 B</button>
+            <button type="button" class="option-btn" data-option="C">演示 C</button>
+            <button type="button" class="option-btn" data-option="D">演示 D</button>
+          </div>
+          <div class="exam-tune-grid">
+            <label id="examSpeedWrap"><span id="examSpeedLabel">本题速度倍率</span>
+              <input id="examSpeed" type="range" min="0.5" max="2.5" value="1" step="0.05">
+              <output id="examSpeedv">1.00</output>
+            </label>
+            <label id="examAngleWrap"><span id="examAngleLabel">本题入射角 / °</span>
+              <input id="examAngle" type="range" min="-90" max="90" value="0" step="1">
+              <output id="examAnglev">0</output>
+            </label>
+          </div>
+          <label class="exam-progress">本题动画进度
+            <input id="examProgress" type="range" min="0" max="100" value="0" step="1">
+          </label>
+        </div>
+        <div class="solution-box" id="solutionBox"></div>
+      </section>
+
+      <section id="ai" class="panel">
+        <h2>智能诊断与自测</h2>
+        <div class="ai-box">
+          <div>
+            <h3>AI追问脚手架</h3>
+            <p id="aiPrompt">先调大 B，观察半径如何变化。请用 r = mv / |q|B 解释你看到的结果。</p>
+          </div>
+          <button id="newPrompt">生成追问</button>
+        </div>
+        <div class="diagnosis-box">
+          <h3>即时错因诊断</h3>
+          <label>选择你当前的困惑
+            <select id="mistake">
+              <option value="direction">轨迹方向总是判断反</option>
+              <option value="center">不知道圆心在哪里</option>
+              <option value="model">不知道选放缩圆还是旋转圆</option>
+              <option value="time">不会由圆心角求时间</option>
+            </select>
+          </label>
+          <p id="diagnosisText">先判断电荷正负，再用左手定则判断洛伦兹力方向；电子等负电荷方向与正电荷相反。</p>
+        </div>
+        <div class="prompt-grid">
+          <p>作图提示：先定入射点，再定圆心所在直线，最后用边界条件卡住半径。</p>
+          <p>错因诊断：若轨迹方向反了，请检查电荷正负、磁场方向和左手定则。</p>
+          <p>拓展任务：设计一个参数组合，使电子和质子在屏幕上显示相近的轨迹半径。</p>
+        </div>
+        <div class="quiz-box">
+          <h3>5 分钟自测</h3>
+          <div class="quiz-item" data-answer="scale">
+            <p>1. 同一入射点、同一方向，速度大小不同，应优先使用哪种模型？</p>
+            <label><input name="q1" type="radio" value="scale"> 放缩圆</label>
+            <label><input name="q1" type="radio" value="rotate"> 旋转圆</label>
+            <label><input name="q1" type="radio" value="translate"> 平移圆</label>
+          </div>
+          <div class="quiz-item" data-answer="rotate">
+            <p>2. 同一入射点、速度大小相同，入射方向不同，应优先使用哪种模型？</p>
+            <label><input name="q2" type="radio" value="scale"> 放缩圆</label>
+            <label><input name="q2" type="radio" value="rotate"> 旋转圆</label>
+            <label><input name="q2" type="radio" value="translate"> 平移圆</label>
+          </div>
+          <div class="quiz-item" data-answer="translate">
+            <p>3. 一束同速同向的平行粒子从不同位置进入磁场，应优先使用哪种模型？</p>
+            <label><input name="q3" type="radio" value="scale"> 放缩圆</label>
+            <label><input name="q3" type="radio" value="rotate"> 旋转圆</label>
+            <label><input name="q3" type="radio" value="translate"> 平移圆</label>
+          </div>
+          <div class="quiz-actions">
+            <button type="button" id="checkQuiz">提交自测</button>
+            <strong id="quizResult">未提交</strong>
+          </div>
+        </div>
+        <div class="reflection-box">
+          <h3>学习记录</h3>
+          <label>我今天最容易错的地方
+            <textarea id="studentMistake" rows="3" placeholder="例如：我总是把电子偏转方向判断成正电荷方向。"></textarea>
+          </label>
+          <label>我用仿真观察到的规律
+            <textarea id="studentFinding" rows="3" placeholder="例如：B 变大时半径变小；入射点改变时轨迹整体平移。"></textarea>
+          </label>
+          <button type="button" id="makeReport">生成学习记录</button>
+          <pre id="studentReport">完成任务和自测后，点击按钮生成学习记录。</pre>
+        </div>
+      </section>
+
+      <section id="evaluation" class="panel">
+        <h2>教学评价</h2>
+        <table>
+          <thead><tr><th>评价维度</th><th>表现证据</th><th>数智化采集方式</th></tr></thead>
+          <tbody>
+            <tr><td>物理观念</td><td>能说明洛伦兹力提供向心力，区分正负电荷偏转方向。</td><td>参数预测题、即时反馈</td></tr>
+            <tr><td>科学思维</td><td>能选择放缩圆、旋转圆或平移圆处理临界边界。</td><td>模型选择记录、动画解释文本</td></tr>
+            <tr><td>探究能力</td><td>能通过改变 B、m、q、v 验证半径和周期关系。</td><td>仿真实验数据、截图提交</td></tr>
+            <tr><td>责任态度</td><td>能联系质谱仪、芯片制备等现代科技应用。</td><td>AI生成应用短评、同伴互评</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
